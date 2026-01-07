@@ -1,0 +1,168 @@
+<p><b>sana karşı hislerimi en çok yansıtan ve sözlerinde seni bulduğum şarkı bu olduğu için seçtim</b></p>
+      <button onclick="document.getElementById('song').play()">▶️ Çal</button>
+      <audio id="song" src="muzik.mp3"></audio>
+    </div>
+
+    <div id="date" class="hidden">
+      <h3>Birlikte geçen süre</h3>
+      <p id="time"></p>
+    </div>
+
+  </div>
+</div>
+
+<div id="fullscreen" onclick="this.style.display='none'">
+  <img id="fullimg">
+</div>
+
+<script>
+const reasonsText = [
+"Yanımdayken kendim olabildiğim için",
+"Gülüşün bütün günümü güzelleştirdiği için",
+"Beni gerçekten dinlediğin için",
+"Küçük şeyleri bile önemsediğin için",
+"Zor zamanlarımda yanımdan gitmediğin için",
+"Bana huzur verdiğin için",
+"Gözlerime baktığında anlaşıldığımı hissettiğim için",
+"Beni ben olduğum gibi sevdiğin için",
+"En saçma anlarımı bile güzel yaptığın için",
+"Varlığınla güvende hissettirdiğin için",
+"Bana umut olduğun için",
+"Kahkahalarının bulaşıcı olduğu için",
+"Kalbinin çok temiz olması",
+"Detayları fark etmen",
+"Sabırlı olman",
+"Samimi olman",
+"Dürüstlüğün",
+"İçtenliğin",
+"Beni motive etmen",
+"Yanımdayken zamanın nasıl geçtiğini unutmam",
+"Hayata bakış açın",
+"En zor anlarda bile güçlü durman",
+"Ben üzgünken sessizce yanımda olman",
+"Beni anlamaya çalışman",
+"Küçük sürprizlerin",
+"Birlikte hayal kurabilmemiz",
+"Sesini duymanın bile yetmesi",
+"Bana değer verdiğini hissettirmem",
+"Yanımdayken her şeyin yoluna girmesi",
+"Beni yargılamaman",
+"Olduğum kişiyi sevmenden",
+"Hayatımı güzelleştirdiğin için",
+"Bana güvenmen",
+"Benimle gurur duyman",
+"Birlikte gülebilmemiz",
+"Birlikte susabilmemiz",
+"Beni eksik hissettirmemen",
+"Kalbimi önemsemen",
+"Varlığınla mutlu olmam",
+"Beni sakinleştirmen",
+"Birlikte büyüyebilmemiz",
+"Beni ben yapan şeyleri sevmen",
+"Kalbimi koruman",
+"Her gün yeniden seçmen",
+"Sevginin ne demek olduğunu bana öğretmen",
+"Yanımda olduğunda her şeyin kolaylaşması",
+"Beni yalnız hissettirmemen",
+"Bana güç vermen",
+"En basit anları bile özel yapman",
+"Benimle aynı yöne bakman",
+"Beni tamamlaman",
+"Hayallerimi ciddiye alman",
+"Beni desteklemen",
+"Beni önemsemen",
+"Beni ben olduğum için sevmen",
+"Varlığınla içimi ısıtman",
+"Bana güven duygusu vermen",
+"Kalbime iyi gelmen",
+"Beni ben yapan yanlarımı görmen",
+"Benimle birlikte mücadele etmen",
+"Beni her gün biraz daha sevdirmem",
+"Sevgiyi hissettirme şeklin",
+"Yanımdayken dünyayı unutabilmem",
+"Beni ben yapan şeyleri koruman",
+"Beni mutlu etmek için çabalaman",
+"Kalbinin güzelliği",
+"Beni ben yapan şeyleri kabul etmen",
+"Beni yormadan sevmen",
+"Benimle birlikte olmayı seçmen",
+"Beni yarı yolda bırakmaman",
+"Bana değer verdiğini hissettirmeden bırakmaman",
+"Hayatıma anlam katman",
+"Kalbimi güvende hissettirmem",
+"Benim için özel olman",
+"Beni ben yapan şeyleri sevmeyi seçmen",
+"Kalbimin evi olman",
+"Yanımda olduğunda her şeyin doğru hissettirmesi",
+"Beni her halimle sevmen",
+"Sevginin en güzel hali olman"
+];
+
+function check(){
+  let v=document.getElementById('pass').value.replace(/\s/g,'')
+  let ok=["16.07.2025","16.07.25","16.07","16/07","16/07/2025","16/07/25"]
+  if(ok.includes(v)){
+    lock.style.display="none"
+    site.style.display="block"
+    autoSearch()
+  }
+}
+
+function autoSearch(){
+  let t="dünyanın en güzel kızı",i=0
+  let int=setInterval(()=>{
+    search.value+=t[i];i++
+    if(i===t.length)clearInterval(int)
+  },100)
+}
+
+function tab(id){
+  document.querySelectorAll('.content>div').forEach(d=>d.classList.add('hidden'))
+  document.getElementById(id).classList.remove('hidden')
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'))
+  event.target.classList.add('active')
+}
+
+function hearts(){
+  for(let i=0;i<20;i++){
+    let h=document.createElement('div')
+    h.className='heart'
+    h.innerHTML='❤️'
+    h.style.left=Math.random()*100+'%'
+    h.style.top='80%'
+    document.body.appendChild(h)
+    setTimeout(()=>h.remove(),2000)
+  }
+}
+
+function openImg(src){
+  fullimg.src=src
+  fullscreen.style.display='flex'
+}
+
+function openLetter(){
+  letter.innerText="İYİ Kİ DOĞDUN SEVGİLİM SENİ ÇOK SEVİYORUM İYİ Kİ SENİNLE TANIŞMIŞIM İYİ Kİ HAYATIMA GİRDİN İYİ Kİ VARSIN HEP BENİMLE KALMAN VE MUTLULUĞUMUZUN DAİM OLMASI DİLEĞİYLE..."
+  reasons.innerHTML=""
+  reasonsText.forEach((t,i)=>{
+    setTimeout(()=>{
+      let li=document.createElement('li')
+      li.innerText=t
+      reasons.appendChild(li)
+    },(i+1)*1000)
+  })
+}
+
+setInterval(()=>{
+  let s=new Date(2025,6,16,13,0,0)
+  let n=new Date()
+  let d=n-s
+  time.innerText=
+  Math.floor(d/86400000)+" gün "+
+  Math.floor(d/3600000%24)+" saat "+
+  Math.floor(d/60000%60)+" dakika "+
+  Math.floor(d/1000%60)+" saniye"
+},1000)
+</script>
+
+</body>
+</html>
